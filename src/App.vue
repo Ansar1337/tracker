@@ -1,29 +1,21 @@
 <script setup>
-import {ref} from "vue";
-import TxList from "@/classes/TxList.js";
-import {TxEntry} from "@/classes/TxEntry.js";
+import {ref, watch} from "vue";
+import {getTxData, updateTxData} from "@/helpers/dataProvider.js";
 
-const record1 = new TxList("Расходы");
-const record2 = new TxList("Покупки");
-const record3 = new TxList("Покупки");
+const txLists = ref(getTxData());
 
-record1.addTransaction(new TxEntry(100, "Grocery", Date.now()));
-record1.addTransaction(new TxEntry(200, "Grocery", Date.now()));
-record1.addTransaction(new TxEntry(300, "Grocery", Date.now()));
+watch(
+    txLists,
+    (updatedTxListArray) => {
+      updateTxData(updatedTxListArray);
+    },
+    {deep: true}
+);
 
-record2.addTransaction(new TxEntry(100, "Cinema", Date.now()));
-record2.addTransaction(new TxEntry(200, "Cinema", Date.now()));
-record2.addTransaction(new TxEntry(300, "Cinema", Date.now()));
-
-record3.addTransaction(new TxEntry(100, "Shopping", Date.now()));
-record3.addTransaction(new TxEntry(200, "Shopping", Date.now()));
-record3.addTransaction(new TxEntry(300, "Shopping", Date.now()));
-
-const records = ref([record1, record2, record3]);
 </script>
 
 <template>
-  <router-view v-model="records"/>
+  <router-view v-model="txLists"/>
 </template>
 
 <style scoped>
