@@ -1,7 +1,7 @@
 import TxList from "@/classes/TxList.js";
 import {TxEntry} from "@/classes/TxEntry.js";
 
-function getMockData(){
+function getMockData() {
     const record1 = new TxList("Расходы");
     const record2 = new TxList("Покупки");
     const record3 = new TxList("Покупки");
@@ -18,15 +18,23 @@ function getMockData(){
     record3.addTransaction(new TxEntry(200, "Shopping", Date.now()));
     record3.addTransaction(new TxEntry(300, "Shopping", Date.now()));
 
-    const recordsList  = [record1, record2, record3];
+    const recordsList = [record1, record2, record3];
     localStorage.setItem("txData", JSON.stringify(recordsList));
 
     return recordsList;
 }
 
-function getFromLocalStorage(){
+function getFromLocalStorage() {
     // реализовать
-    return JSON.parse(localStorage.getItem("txData"));
+    const data = JSON.parse(localStorage.getItem("txData"));
+
+    return data.map(listData => {
+        const list = new TxList(listData.name, listData.createdAt);
+        list.transactions = listData.transactions.map(tx =>
+            new TxEntry(tx.amount, tx.comment, tx.date)
+        );
+        return list;
+    });
 }
 
 export function getTxData() {
