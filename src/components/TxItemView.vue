@@ -75,10 +75,10 @@ function resetFilters() {
   applyFilters();
 }
 
-function getDateTimeValue(txDate){
-  let date = (new Date(txDate)).toISOString();
-  let searchItem = date.lastIndexOf(':');
-  return date.slice(0,searchItem);
+function getDateTimeValue(txDate) {
+  const date = new Date(txDate);
+  const offset = date.getTimezoneOffset() * 60000;
+  return new Date(date - offset).toISOString().slice(0, 16);
 }
 
 const filteredTransactions = computed(() => {
@@ -107,7 +107,7 @@ const filteredTransactions = computed(() => {
 <template>
   <!--  <div>id: {{ id }}</div>-->
   <!--    <div>records: {{ records }}</div>-->
-  <div>records: {{ txList.transactions }}</div>
+<!--  <div>records: {{ txList.transactions }}</div>-->
 
   <div class="list-records" v-if="txList">
     <div class="panel-title">ЗАПИСИ СПИСКА: {{ txList.name }}
@@ -133,7 +133,7 @@ const filteredTransactions = computed(() => {
         <button class="btn" @click="resetFilters">Сброс</button>
       </div>
     </div>
-{{debugVal}}
+
     <div class="records">
       <div v-for="(tx, key) in filteredTransactions" :key="key"
            class="record-row">

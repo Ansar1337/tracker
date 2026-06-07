@@ -46,7 +46,7 @@ function navigateTo(e) {
       Списки
       <button class="btn add" @click="addTxList">Добавить</button>
     </div>
-{{txListArray}}
+
     <div class="list-group-content">
       <div class="list-group" v-for="(list,key) in txListArray" :key="key">
         <div class="list-item" :contenteditable="activeKey === key"
