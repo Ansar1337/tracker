@@ -1,8 +1,7 @@
 <script setup>
 import router from "@/router/router.js";
 import TxList from "@/classes/TxList.js";
-import {ref, watch} from "vue";
-import {updateTxData} from "@/helpers/dataProvider.js";
+import {ref} from "vue";
 
 const txListArray = defineModel();
 
@@ -24,14 +23,6 @@ function navigateTo(e) {
   e.stopPropagation();
   router.push(`/${e}`);
 }
-
-
-// watch(
-//     txListArray,
-//     (updatedTxListArray) => {
-//       updateTxData(updatedTxListArray);
-//     }
-// )
 
 /*
 1. activeKey = ref(null). Храним состояние ключа активного элемента

@@ -105,10 +105,6 @@ const filteredTransactions = computed(() => {
 </script>
 
 <template>
-  <!--  <div>id: {{ id }}</div>-->
-  <!--    <div>records: {{ records }}</div>-->
-<!--  <div>records: {{ txList.transactions }}</div>-->
-
   <div class="list-records" v-if="txList">
     <div class="panel-title">ЗАПИСИ СПИСКА: {{ txList.name }}
 
@@ -228,11 +224,6 @@ const filteredTransactions = computed(() => {
 .btn-ok {
   color: #98c379;
 }
-
-/*.records {
-  display: flex;
-  flex-direction: column;
-}*/
 
 .record-row {
   display: flex;

@@ -25,7 +25,6 @@ function getMockData() {
 }
 
 function getFromLocalStorage() {
-    // реализовать
     const data = JSON.parse(localStorage.getItem("txData"));
 
     return data.map(listData => {
