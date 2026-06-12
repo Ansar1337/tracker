@@ -56,11 +56,6 @@ function navigateTo(e) {
 
 <style scoped>
 
-/*.btn.add{
-
-}*/
-
-
 .list-container {
   background-color: #1e2130;
   border: 1px solid #3a3f55;
